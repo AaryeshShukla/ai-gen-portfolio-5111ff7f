@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Blog Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #080b10;
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --text-color: #f0f0f0;
+            --accent-color: #6a82fb;
+            --hover-color: rgba(106, 130, 251, 0.2);
+            --border-radius: 12px;
+        }
+        body {
+            margin: 0;
+            font-family: 'Lora', serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        header {
+            width: 100%;
+            position: sticky;
+            top: 0;
+            backdrop-filter: blur(10px);
+            padding: 10px 20px;
+            z-index: 1000;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .search-bar {
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+        }
+        .search-bar input {
+            padding: 10px;
+            border: none;
+            border-radius: var(--border-radius);
+            width: 300px;
+        }
+        .categories {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        .category {
+            margin: 0 10px;
+            padding: 10px 20px;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .category:hover {
+            background: var(--hover-color);
+        }
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            width: 100%;
+        }
+        .post-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+        .post-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+        .post-title {
+            font-size: 1.5em;
+            margin: 0;
+        }
+        .post-meta {
+            font-size: 0.9em;
+            color: #ccc;
+        }
+        .newsletter {
+            margin: 40px 0;
+            text-align: center;
+        }
+        .newsletter input {
+            padding: 10px;
+            border: none;
+            border-radius: var(--border-radius);
+            width: 300px;
+        }
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 0.8em;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <h1>My Blog</h1>
+            <div class="search-bar">
+                <input type="text" id="search" placeholder="Search posts..." oninput="filterPosts()">
+            </div>
+        </nav>
+    </header>
+    <div class="categories">
+        <div class="category" onclick="filterByCategory('all')">All</div>
+        <div class="category" onclick="filterByCategory('tech')">Tech</div>
+        <div class="category" onclick="filterByCategory('lifestyle')">Lifestyle</div>
+        <div class="category" onclick="filterByCategory('travel')">Travel</div>
+    </div>
+    <div class="posts-grid" id="postsGrid">
+        <div class="post-card" data-category="tech">
+            <h2 class="post-title">Understanding AI</h2>
+            <p class="post-meta">5 min read | by John Doe</p>
+        </div>
+        <div class="post-card" data-category="lifestyle">
+            <h2 class="post-title">Living a Minimalist Life</h2>
+            <p class="post-meta">3 min read | by Jane Smith</p>
+        </div>
+        <div class="post-card" data-category="travel">
+            <h2 class="post-title">Exploring the Mountains</h2>
+            <p class="post-meta">4 min read | by Alex Johnson</p>
+        </div>
+    </div>
+    <div class="newsletter">
+        <h2>Subscribe to our Newsletter</h2>
+        <input type="email" placeholder="Enter your email">
+    </div>
+    <footer>
+        <p>&copy; 2023 My Blog. All rights reserved.</p>
+    </footer>
+    <script>
+        function filterPosts() {
+            const searchInput = document.getElementById('search').value.toLowerCase();
+            const posts = document.querySelectorAll('.post-card');
+            posts.forEach(post => {
+                const title = post.querySelector('.post-title').textContent.toLowerCase();
+                post.style.display = title.includes(searchInput) ? 'block' : 'none';
+            });
+        }
+        function filterByCategory(category) {
+            const posts = document.querySelectorAll('.post-card');
+            posts.forEach(post => {
+                if (category === 'all' || post.dataset.category === category) {
+                    post.style.display = 'block';
+                } else {
+                    post.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
